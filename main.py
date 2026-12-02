@@ -58,28 +58,6 @@ for i in range(len(kikan_list)):
 
 
 
-#新橋演舞場
-res = requests.get('https://www.shochiku.co.jp/play/schedules/?theater=enbujyo')
-res.raise_for_status()
-soup = bs4.BeautifulSoup(res.text, 'html.parser')
-title_list = soup.select('.info .description')
-kikan_list = soup.select('.time')
-link_list = soup.select('.info a')
-link_list2 = []
-
-for j in range(len(link_list)):
-    if j%2 == 0:
-        link_list2.append(link_list[j])
-
-for i in range(len(title_list)):
-    title = title_list[i].getText()
-    link = link_list2[i].get('href')
-    linkTag = '<a href="' + link + '" rel="noopener" class="q_button rounded bt_red sz_s">オフィシャルサイト</a>'
-    first = kikan_list[i].getText()
-    last = ""
-    shortTitle = title_list[i].getText()
-    output_writer.writerow(['', title, '新橋演舞場', first, last, linkTag , link])
-
 #PARCO劇場
 try:
     res = requests.get('https://stage.parco.jp/calendar/', timeout=15)
@@ -314,6 +292,70 @@ for i in range(len(title_list)):
     shortTitle = title_list[i].getText()
     output_writer.writerow(['', title, 'KAAT神奈川芸術劇場', first, last, linkTag , link])
 
+
+#歌舞伎座
+res = requests.get('https://www.kabuki-bito.jp/theaters/kabukiza/')
+res.raise_for_status()
+soup = bs4.BeautifulSoup(res.text, 'html.parser')
+title_list = soup.select('.kouen_main_title')
+kikan_list = soup.select('.box .text')
+link_list = soup.select('.item .type-content a')
+
+kikan_list2 = []
+
+for j in range(len(kikan_list)):
+    if "年" in kikan_list[j].getText():
+        kikan_list2.append(kikan_list[j])
+
+for i in range(len(title_list)):
+    title = title_list[i].getText()
+    link = link_list[i].get('href')
+    linkTag = '<a href="https://www.kabuki-bito.jp' + link + '" rel="noopener" class="q_button rounded bt_red sz_s">オフィシャルサイト</a>'
+    first = kikan_list2[i].getText()
+    last = ""
+    shortTitle = title_list[i].getText()
+    output_writer.writerow(['', title, '歌舞伎座', first, last, linkTag , link])
+
+
+
+#新橋演舞場
+res = requests.get('https://www.shochiku.co.jp/play/schedules/?theater=enbujyo')
+res.raise_for_status()
+soup = bs4.BeautifulSoup(res.text, 'html.parser')
+title_list = soup.select('.info .description')
+kikan_list = soup.select('.time')
+link_list = soup.select('.info a')
+link_list2 = []
+
+for j in range(len(link_list)):
+    if j%2 == 0:
+        link_list2.append(link_list[j])
+
+for i in range(len(title_list)):
+    title = title_list[i].getText()
+    link = link_list2[i].get('href')
+    linkTag = '<a href="' + link + '" rel="noopener" class="q_button rounded bt_red sz_s">オフィシャルサイト</a>'
+    first = kikan_list[i].getText()
+    last = ""
+    shortTitle = title_list[i].getText()
+    output_writer.writerow(['', title, '新橋演舞場', first, last, linkTag , link])
+
+
+#明治座
+res = requests.get('https://www.meijiza.co.jp/info/')
+res.raise_for_status()
+soup = bs4.BeautifulSoup(res.text, 'html.parser')
+title_list = soup.select('.performance-info-title')
+kikan_list =soup.select('.performance-info-date')
+link_list = soup.select('.performance-info-box')
+for i in range(len(title_list)):
+    title = title_list[i].getText()
+    link = link_list[i].get('href')
+    linkTag = '<a href="' + link + '" rel="noopener" class="q_button rounded bt_red sz_s">オフィシャルサイト</a>'
+    first = kikan_list[i].getText()
+    last = ""
+    shortTitle = title_list[i].getText()
+    output_writer.writerow(['', title, '明治座', first, last, linkTag , link])
 
 
 
